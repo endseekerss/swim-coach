@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренер по плаванию в Москве — Антон Резников</title>
+<meta name="description" content="Индивидуальные занятия и группы для взрослых и детей. Научу плавать с нуля, поставлю технику. Первое занятие — 30 минут бесплатно.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308161e'/%3E%3Cpath d='M5 20c3 0 3.5-3 6.5-3s3.5 3 6.5 3 3.5-3 6.5-3' stroke='%238fc6ff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='3.4' stroke='%23f4efe5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#08161e; --ink2:#0b2230;
+    --paper:#f7f8f8; --paper2:#eef2f4;
+    --blue:#1f6feb; --sky:#8fc6ff; --sky2:#c3ddfb;
+    --coral:#ff5a36;
+    --muted:rgba(8,22,30,.6);
+    --line:rgba(8,22,30,.13);
+    --line-d:rgba(244,248,255,.18);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:clip}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit}
+  ::selection{background:var(--sky); color:#03131c}
+
+  .wrap{width:calc(100% - clamp(32px,8vw,112px)); max-width:1240px; margin-inline:auto}
+  .hero-inner > *,.sec-head > *,.about-grid > *,.contact-grid > *,.cards > *,.stats > *{min-width:0}
+  .disp{font-family:'Unbounded',system-ui,sans-serif; font-weight:600; letter-spacing:-.03em; line-height:.96}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+  .kicker{display:flex; align-items:center; gap:12px; color:var(--muted)}
+  .kicker::before{content:""; width:34px; height:1px; background:currentColor; opacity:.55}
+  .cur{font-family:'Golos Text',sans-serif; font-weight:500; font-size:.8em; margin-left:.12em; letter-spacing:0}
+
+  /* ---------- progress ---------- */
+  .progress{position:fixed; inset:0 0 auto; height:2px; z-index:80}
+  .progress i{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--sky),var(--blue),var(--coral))}
+
+  /* ---------- header ---------- */
+  .hdr{position:fixed; inset:0 0 auto; z-index:60; color:#fff;
+    transition:background .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease)}
+  .hdr .wrap{display:flex; align-items:center; gap:clamp(16px,3vw,40px); height:clamp(64px,7vw,84px)}
+  .hdr.scrolled{background:rgba(247,248,248,.88); color:var(--ink);
+    backdrop-filter:blur(14px) saturate(150%); box-shadow:0 1px 0 var(--line)}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Unbounded',sans-serif; font-weight:600; font-size:15px; white-space:nowrap}
+  .nav{display:flex; gap:clamp(14px,2.4vw,30px); margin-left:auto}
+  .nav a{font-size:14px; opacity:.8; position:relative; padding:4px 0; transition:opacity .25s}
+  .nav a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:currentColor;
+    transform:scaleX(0); transform-origin:0 50%; transition:transform .35s var(--ease)}
+  .nav a:hover{opacity:1}
+  .nav a:hover::after{transform:scaleX(1)}
+  .hdr-right{display:flex; align-items:center; gap:14px}
+  .hdr-tel{font-size:14px; font-variant-numeric:tabular-nums; opacity:.85}
+  @media (max-width:980px){ .nav,.hdr-tel{display:none} .hdr-right{margin-left:auto} }
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:15px 26px; border-radius:999px;
+    font-weight:500; font-size:15px; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+    transition:transform .35s var(--ease), background .35s, color .35s, box-shadow .35s, border-color .35s}
+  .btn svg{transition:transform .35s var(--ease)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn-primary{background:var(--coral); color:#fff; box-shadow:0 12px 30px -14px rgba(255,90,54,.9)}
+  .btn-primary:hover{transform:translateY(-2px); background:#ff4a24; box-shadow:0 18px 40px -16px rgba(255,90,54,1)}
+  .btn-ghost{border-color:rgba(255,255,255,.4); color:#fff}
+  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--sky); color:var(--sky)}
+  .btn-line{border-color:var(--line); color:var(--ink)}
+  .btn-line:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-2px)}
+  .btn-sm{padding:11px 20px; font-size:13.5px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; min-height:100svh; display:flex; align-items:flex-end;
+    padding:clamp(110px,15vh,170px) 0 clamp(48px,6vw,84px); background:var(--ink); color:#fff; overflow:hidden; isolation:isolate}
+  .hero-media{position:absolute; inset:0; z-index:-3}
+  .hero-media img{width:100%; height:100%; object-fit:cover; object-position:64% 26%;
+    transform:scale(1.06); filter:blur(10px) saturate(.95) brightness(.68)}
+  .hero-veil{position:absolute; inset:0; z-index:-2; background:
+    linear-gradient(90deg,rgba(4,14,22,.96) 0%,rgba(4,14,22,.9) 32%,rgba(4,14,22,.5) 62%,rgba(4,14,22,.72) 100%),
+    radial-gradient(110% 70% at 74% 8%,rgba(31,111,235,.3),transparent 60%),
+    linear-gradient(0deg,rgba(4,14,22,.96) 0%,rgba(4,14,22,.2) 55%,transparent 75%)}
+  .caustics{position:absolute; inset:-20%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.5; filter:blur(50px)}
+  .caustics span{position:absolute; border-radius:50%; background:radial-gradient(circle at 50% 50%,rgba(143,198,255,.5),transparent 68%); animation:drift 24s ease-in-out infinite alternate}
+  .caustics span:nth-child(1){width:44vw;height:44vw;left:-6%;top:4%;animation-duration:27s}
+  .caustics span:nth-child(2){width:30vw;height:30vw;right:6%;top:-6%;animation-duration:20s;animation-delay:-4s}
+  .caustics span:nth-child(3){width:24vw;height:24vw;left:40%;bottom:-10%;animation-duration:32s;animation-delay:-9s}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-3vh,0) scale(1.14)}100%{transform:translate3d(-3vw,3vh,0) scale(.94)}}
+  .glow{position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(440px circle at var(--x,72%) var(--y,40%),rgba(143,198,255,.16),transparent 62%)}
+  .bubbles{position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
+  .bubbles i{position:absolute; bottom:-8vh; border-radius:50%; opacity:.45;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(143,198,255,.2) 60%,transparent 72%);
+    animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.55}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+
+  .hero-ghost{position:absolute; right:-6%; bottom:13%; z-index:1; pointer-events:none; user-select:none;
+    font-family:'Unbounded',sans-serif; font-weight:600; letter-spacing:-.04em; font-size:clamp(64px,10.4vw,178px);
+    line-height:.8; color:rgba(160,205,255,.12); white-space:nowrap}
+  .hero-figure{position:absolute; right:3%; bottom:0; z-index:2; height:min(84vh,820px);
+    pointer-events:none; display:flex; align-items:flex-end; will-change:transform}
+  .hero-figure img{height:100%; width:auto; filter:drop-shadow(0 30px 70px rgba(0,0,0,.5))}
+  .hero .wrap{position:relative; z-index:3}
+  .hero-copy{max-width:min(820px,68%)}
+  .hero .kicker{color:rgba(255,255,255,.66)}
+  .hero-title{margin:18px 0 0; font-size:clamp(42px,6.6vw,102px)}
+  .hero-title .line{display:block; overflow:hidden; padding-bottom:.05em}
+  .hero-title .wi{display:block; transform:translateY(112%) rotate(1.2deg); opacity:0; animation:riseIn 1.1s var(--ease) forwards; animation-delay:calc(var(--i)*.1s + .12s)}
+  @keyframes riseIn{to{transform:translateY(0) rotate(0);opacity:1}}
+  .hero-title .l2{font-size:.56em; color:var(--sky); letter-spacing:-.01em}
+  .hero-sub{max-width:44ch; margin:24px 0 0; font-size:clamp(15.5px,1.3vw,18.5px); color:rgba(255,255,255,.82); opacity:0; animation:fadeUp 1s var(--ease) .55s forwards}
+  .hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:32px; opacity:0; animation:fadeUp 1s var(--ease) .7s forwards}
+  .hero-facts{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:24px; font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:rgba(255,255,255,.55);
+    opacity:0; animation:fadeUp 1s var(--ease) .85s forwards}
+  .hero-facts i{width:6px;height:6px;border-radius:50%;background:var(--sky);display:inline-block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    .hero{min-height:auto; padding-top:104px; padding-bottom:0; align-items:flex-start}
+    .hero-copy{max-width:100%}
+    .hero .wrap{padding-bottom:clamp(250px,34vh,320px)}
+    .hero-figure{right:-3%; bottom:0; height:clamp(240px,32vh,300px); margin:0}
+    .hero-ghost{right:-14%; bottom:2%; font-size:clamp(52px,17vw,92px); opacity:.9}
+    .hero-title{font-size:clamp(40px,11.5vw,64px)}
+    .hero-actions{width:100%}
+    .hero-actions .btn{width:100%}
+    .hero-facts{font-size:11.5px; gap:8px 12px}
+  }
+
+  /* ---------- waves ---------- */
+  .wave{position:relative; z-index:2; line-height:0; background:var(--next,var(--paper))}
+  .wave svg{display:block; width:100%; height:clamp(46px,6vw,94px)}
+  .wave .top{fill:var(--prev,var(--ink))}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--paper); padding:clamp(16px,2.2vw,26px) 0; overflow:hidden; border-bottom:1px solid var(--line)}
+  .marquee-track{display:flex; width:max-content; animation:slide 36s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{display:inline-flex; align-items:center; gap:clamp(18px,3vw,44px); padding-right:clamp(18px,3vw,44px);
+    font-family:'Unbounded',sans-serif; font-weight:500; font-size:clamp(22px,3.2vw,44px); letter-spacing:-.02em;
+    color:rgba(8,22,30,.3); white-space:nowrap}
+  .marquee-track b{color:var(--blue); font-weight:500; opacity:.75}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{position:relative; scroll-margin-top:76px}
+  .sec{padding:clamp(64px,8.5vw,124px) 0}
+  .sec-head{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,4vw,60px); align-items:end; margin-bottom:clamp(30px,4.5vw,58px)}
+  .sec-head h2{margin:14px 0 0; font-size:clamp(30px,4.4vw,62px)}
+  .sec-head p{margin:0; color:var(--muted); max-width:42ch}
+  @media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease); transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1; transform:none}
+  html.no-anim .reveal, html.no-anim .wi, html.no-anim .hero-sub, html.no-anim .hero-actions, html.no-anim .hero-facts{opacity:1 !important; transform:none !important; animation:none !important}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+    .reveal{opacity:1; transform:none}
+  }
+
+  /* ---------- services ---------- */
+  .rows{border-bottom:1px solid var(--line)}
+  .row{position:relative; display:grid; grid-template-columns:58px minmax(190px,.9fr) 1.5fr 168px; gap:clamp(12px,2.6vw,40px);
+    align-items:center; padding:clamp(20px,2.6vw,32px) 0; border-top:1px solid var(--line); isolation:isolate; color:var(--ink)}
+  .row > *{position:relative; z-index:2; transition:color .35s}
+  .row::before{content:""; position:absolute; background:var(--ink); inset:0 calc(-1 * clamp(10px,2vw,24px)); z-index:1; background:var(--ink);
+    border-radius:16px; transform:scaleY(.2); opacity:0; transform-origin:50% 50%; transition:transform .45s var(--ease), opacity .3s}
+  .row:hover::before{transform:scaleY(1); opacity:1}
+  .row:hover{color:#fff}
+  .row-num{font-family:ui-monospace,monospace; font-size:13px; letter-spacing:.1em; color:var(--muted); transition:color .35s}
+  .row:hover .row-num{color:var(--sky)}
+  .row-name{margin:0; font-family:'Unbounded',sans-serif; font-weight:500; font-size:clamp(19px,2.1vw,29px); letter-spacing:-.02em}
+  .row-desc{margin:0; color:var(--muted); font-size:15.5px; max-width:42ch; transition:color .35s}
+  .row:hover .row-desc{color:rgba(255,255,255,.78)}
+  .row-price{justify-self:end; text-align:right; font-family:'Unbounded',sans-serif; font-weight:500; font-size:clamp(15px,1.5vw,19px); white-space:nowrap}
+  .row-price small{display:block; font-family:'Golos Text',sans-serif; font-weight:400; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:4px; transition:color .35s}
+  .row:hover .row-price{color:#fff}
+  .row:hover .row-price small{color:rgba(255,255,255,.72)}
+  .sep-note{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:24px; color:var(--muted); font-size:14px}
+  .sep-note b{color:var(--ink); font-weight:500}
+  @media (max-width:820px){
+    .row{grid-template-columns:38px 1fr; gap:6px 16px; padding:22px 0}
+    .row-desc{grid-column:2; font-size:14.5px}
+    .row-price{grid-column:2; justify-self:start; text-align:left; margin-top:8px}
+    .row-price small{display:inline; margin-left:8px}
+    .row::before{display:none}
+    .row:hover{color:var(--ink)}
+    .row:hover .row-desc{color:var(--muted)}
+    .row:hover .row-price small{color:var(--muted)}
+  }
+
+  /* ---------- schedule ---------- */
+  #schedule{background:var(--paper2)}
+  .calwrap{display:grid; grid-template-columns:minmax(280px,398px) minmax(0,1fr); gap:clamp(14px,2.2vw,28px); align-items:stretch}
+
+  .cal{background:#fff; border:1px solid var(--line); border-radius:20px; padding:clamp(12px,1.5vw,20px);
+    display:flex; flex-direction:column; gap:8px; aspect-ratio:1/1; align-self:start; max-width:100%}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .cal-month{font-family:'Unbounded',sans-serif; font-weight:500; font-size:14.5px; letter-spacing:-.01em}
+  .cal-nav{display:flex; gap:6px}
+  .cal-nav button{width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer;
+    display:grid; place-items:center; transition:border-color .3s, color .3s, transform .3s var(--ease)}
+  .cal-nav button:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-1px)}
+  .cal-dow{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:6px}
+  .cal-dow span{text-align:center; font-family:ui-monospace,monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:4px; flex:1; min-height:0}
+  .cal-day{position:relative; border:1px solid transparent; border-radius:10px; background:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:13px; color:var(--ink);
+    transition:background .25s, color .25s, border-color .25s, transform .25s var(--ease)}
+  .cal-day:hover{background:var(--paper2); transform:translateY(-1px)}
+  .cal-day.is-out{visibility:hidden}
+  .cal-day.is-past{color:rgba(8,22,30,.26); cursor:default}
+  .cal-day.is-past:hover{background:none; transform:none}
+  .cal-day.is-today{border-color:var(--coral)}
+  .cal-day.is-selected{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .cal-day .dots{display:flex; gap:3px; height:4px}
+  .cal-day .dots i{width:4px; height:4px; border-radius:50%; background:var(--blue)}
+  .cal-day.is-selected .dots i{background:var(--sky)}
+  .cal-day.is-empty .dots{opacity:0}
+
+  .daypanel{background:#fff; border:1px solid var(--line); border-radius:20px; padding:clamp(14px,1.8vw,24px);
+    display:flex; flex-direction:column; gap:14px; min-width:0}
+  .daypanel-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .daypanel-head b{font-family:'Unbounded',sans-serif; font-weight:500; font-size:clamp(15px,1.5vw,18px)}
+  .daypanel-head span{font-size:12.5px; color:var(--muted)}
+
+  .sched-toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:12.5px; cursor:pointer;
+    transition:background .3s, color .3s, border-color .3s}
+  .chip:hover{border-color:var(--blue); color:var(--blue)}
+  .chip.is-active{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .switch{display:flex; align-items:center; gap:8px; margin-left:auto; font-size:12px; color:var(--muted); cursor:pointer; user-select:none}
+  .switch input{appearance:none; width:34px; height:20px; border-radius:999px; background:rgba(8,22,30,.16); position:relative; cursor:pointer; transition:background .3s; flex:none}
+  .switch input::after{content:""; position:absolute; top:3px; left:3px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .3s var(--ease)}
+  .switch input:checked{background:var(--blue)}
+  .switch input:checked::after{transform:translateX(14px)}
+
+  .slots{display:grid; gap:8px}
+  .slot{display:grid; grid-template-columns:58px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; text-align:left;
+    background:var(--paper); border:1px solid transparent; border-radius:14px; padding:13px 15px; cursor:pointer;
+    transition:border-color .3s, background .3s, transform .3s var(--ease), box-shadow .35s var(--ease)}
+  .slot:hover{border-color:rgba(31,111,235,.45); background:#fff; transform:translateY(-2px); box-shadow:0 16px 30px -24px rgba(8,22,30,.5)}
+  .slot-time{font-family:'Unbounded',sans-serif; font-weight:500; font-size:15px}
+  .slot-main b{display:block; font-weight:600; font-size:15px}
+  .slot-main em{display:block; font-style:normal; color:var(--muted); font-size:12.5px; margin-top:3px}
+  .slot-main em i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--blue); margin-right:5px; vertical-align:middle}
+  .slot-main em.low i{background:var(--coral)}
+  .slot-main em.none i{background:rgba(8,22,30,.2)}
+  .slot-side{display:flex; flex-direction:column; align-items:flex-end; gap:6px}
+  .slot-price{font-family:'Unbounded',sans-serif; font-weight:500; font-size:14px; white-space:nowrap}
+  .slot-btn{border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:12px; background:#fff; white-space:nowrap;
+    transition:background .3s, color .3s, border-color .3s}
+  .slot:hover .slot-btn{border-color:var(--blue); color:var(--blue)}
+  .slot.is-booked{background:rgba(31,111,235,.07); border-color:var(--blue)}
+  .slot.is-booked .slot-btn{background:var(--blue); border-color:var(--blue); color:#fff}
+  .slot.is-full{opacity:.62; cursor:not-allowed}
+  .slot.is-full .slot-btn{border-style:dashed; color:rgba(8,22,30,.4)}
+
+  .sched-empty{background:var(--paper); border:1px dashed var(--line); border-radius:14px; padding:22px; color:var(--muted);
+    text-align:center; font-size:14px}
+
+  .day-sum{margin-top:auto; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between;
+    background:var(--ink); color:#fff; border-radius:14px; padding:11px 14px}
+  .sum-text{font-size:13.5px}
+  .sum-text b{font-family:'Unbounded',sans-serif; font-weight:500; color:var(--sky)}
+  .sum-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .sum-clear{background:none; border:1px solid rgba(255,255,255,.26); color:#fff; border-radius:999px; padding:7px 14px; font-size:12px; cursor:pointer;
+    transition:border-color .3s, color .3s}
+  .sum-clear:hover{border-color:var(--sky); color:var(--sky)}
+  #send.is-idle{background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); box-shadow:none}
+  #send.is-idle:hover{background:rgba(255,255,255,.16)}
+  .sched-note{margin:10px 0 0; font-size:12px; color:var(--muted)}
+
+  @media (max-width:900px){
+    .calwrap{grid-template-columns:1fr}
+    .cal{max-width:420px; margin-inline:auto; width:100%}
+    .slot{grid-template-columns:52px minmax(0,1fr); gap:6px 12px}
+    .slot-side{grid-column:2; flex-direction:row; align-items:center; justify-content:space-between; width:100%}
+    .switch{margin-left:0}
+  }
+
+  /* ---------- about ---------- */
+  #about{background:var(--ink); color:#fff; overflow:hidden}
+  #about .kicker,#contact .kicker{color:rgba(255,255,255,.62)}
+  .about-grid{display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(28px,5vw,72px); align-items:center}
+  .about-media{position:relative}
+  .about-media img{width:100%; aspect-ratio:4/4.5; object-fit:cover; object-position:52% 22%; border-radius:20px; border:1px solid var(--line-d); filter:saturate(.9)}
+  .badge{position:absolute; left:-12px; bottom:20px; z-index:2; padding:12px 18px; border-radius:14px; background:#fff; color:var(--ink);
+    font-family:'Unbounded',sans-serif; font-weight:500; font-size:12.5px; display:flex; align-items:center; gap:10px; box-shadow:0 18px 40px -20px rgba(0,0,0,.75)}
+  .badge i{width:7px; height:7px; border-radius:50%; background:var(--coral); animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.5)}50%{box-shadow:0 0 0 7px rgba(255,90,54,0)}}
+  .about-text h2{margin:14px 0 20px; font-size:clamp(28px,3.8vw,52px)}
+  .about-text p{color:rgba(255,255,255,.72); max-width:50ch; margin:0 0 15px}
+  .quote{margin:24px 0 0; padding:16px 20px; border-left:2px solid var(--sky); font-size:clamp(16px,1.45vw,19px); color:rgba(255,255,255,.92)}
+  .quote span{display:block; margin-top:8px; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45)}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,28px); margin-top:clamp(30px,4.5vw,58px)}
+  .stat{border-top:1px solid var(--line-d); padding-top:14px}
+  .stat b{display:block; font-family:'Unbounded',sans-serif; font-weight:500; font-size:clamp(26px,3.4vw,44px); color:var(--sky); letter-spacing:-.03em}
+  .stat span{display:block; margin-top:5px; font-size:13px; color:rgba(255,255,255,.55)}
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr}
+    .about-media img{aspect-ratio:16/13; object-position:60% 20%}
+  }
+  @media (max-width:520px){ .stats{grid-template-columns:repeat(3,1fr); gap:10px} .stat b{font-size:26px} .stat span{font-size:11.5px} }
+
+  /* ---------- reviews ---------- */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2vw,24px); align-items:start}
+  .card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:clamp(20px,2.3vw,30px);
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s}
+  .card:hover{transform:translateY(-8px); box-shadow:0 28px 54px -34px rgba(8,22,30,.45); border-color:rgba(31,111,235,.4)}
+  .card:nth-child(2){margin-top:clamp(0px,3vw,44px)}
+  .card-mark{font-family:'Unbounded',sans-serif; font-size:40px; line-height:.6; color:var(--blue); margin-bottom:14px}
+  .card p{margin:0; font-size:clamp(15px,1.3vw,16.5px); color:rgba(8,22,30,.8)}
+  .card-who{display:flex; align-items:center; gap:12px; margin-top:22px; padding-top:16px; border-top:1px solid var(--line)}
+  .card-who .ava{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+    background:var(--paper2); border:1px solid var(--line); font-family:'Unbounded',sans-serif; font-size:14px; color:rgba(8,22,30,.7);
+    transition:background .4s, color .4s, transform .4s var(--ease)}
+  .card:hover .card-who .ava{background:var(--blue); color:#fff; transform:scale(1.06)}
+  .card-who b{display:block; font-size:14px; font-weight:600}
+  .card-who span{display:block; font-size:12.5px; color:var(--muted); margin-top:1px}
+  @media (max-width:900px){ .cards{grid-template-columns:1fr} .card:nth-child(2){margin-top:0} .card:hover{transform:none} }
+
+  /* ---------- contact ---------- */
+  #contact{background:var(--ink2); color:#fff; padding-bottom:clamp(40px,6vw,72px)}
+  .contact-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,5vw,80px); align-items:start}
+  .contact-grid h2{margin:16px 0 0; font-size:clamp(32px,5.6vw,80px)}
+  .contact-grid h2 em{font-style:normal; color:var(--sky)}
+  .contact-lead{margin:20px 0 0; max-width:42ch; color:rgba(255,255,255,.72)}
+  .contact-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .contact-info{display:grid; gap:20px; padding-top:10px}
+  .info-item{border-top:1px solid var(--line-d); padding-top:13px}
+  .info-item span{display:block; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.42); margin-bottom:6px}
+  .info-item p{margin:0; font-size:15.5px; color:rgba(255,255,255,.86)}
+  .info-item a:hover{color:var(--sky)}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr} }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink); color:rgba(255,255,255,.6); padding:clamp(28px,4vw,46px) 0}
+  .foot{display:flex; flex-wrap:wrap; gap:16px 30px; align-items:center; justify-content:space-between; font-size:13px}
+  .foot a:hover{color:var(--sky)}
+  .foot-links{display:flex; flex-wrap:wrap; gap:16px}
+  .foot .logo{color:#fff}
+  @media (max-width:640px){ .foot{flex-direction:column; align-items:flex-start} }
+  @media (max-width:640px){ .btn{padding:14px 22px; font-size:14px} }
+
+  /* screenshot helpers */
+  @media (min-width:901px){
+    html.flat .hero{min-height:auto; padding-top:150px; padding-bottom:70px}
+    html.flat .hero-figure{position:absolute; right:3%; bottom:0; height:700px; margin:0}
+    html.flat .hero-ghost{bottom:4%}
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 15c2.2 0 2.7-2 5-2s2.8 2 5 2 2.7-2 5-2 2.8 2 5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M2 19c2.2 0 2.7-2 5-2s2.8 2 5 2 2.7-2 5-2 2.8 2 5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+        <circle cx="12" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      Антон Резников
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги и цены</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#about">О тренере</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-tel" href="tel:+79990000000">+7 999 000-00-00</a>
+      <a class="btn btn-primary btn-sm magnetic" href="https://t.me/anton_plavanie" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media"><img src="img/hero-bg.jpg" alt="Бассейн" fetchpriority="high"></div>
+    <div class="hero-veil"></div>
+    <div class="caustics" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="bubbles" aria-hidden="true">
+      <i style="left:10%;width:8px;height:8px;animation-duration:16s;animation-delay:-2s"></i>
+      <i style="left:26%;width:13px;height:13px;animation-duration:22s;animation-delay:-8s"></i>
+      <i style="left:44%;width:6px;height:6px;animation-duration:13s;animation-delay:-5s"></i>
+      <i style="left:62%;width:11px;height:11px;animation-duration:19s;animation-delay:-12s"></i>
+      <i style="left:80%;width:7px;height:7px;animation-duration:15s;animation-delay:-3s"></i>
+      <i style="left:92%;width:15px;height:15px;animation-duration:25s;animation-delay:-15s"></i>
+    </div>
+
+    <div class="hero-ghost" aria-hidden="true">ПЛАВАНИЕ</div>
+    <div class="hero-figure" aria-hidden="true"><img src="img/coach.png" alt=""></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="kicker mono">Москва · бассейн «Олимпия»</div>
+        <h1 class="hero-title disp">
+          <span class="line"><span class="wi" style="--i:0">Тренер</span></span>
+          <span class="line"><span class="wi l2" style="--i:1">по плаванию</span></span>
+        </h1>
+        <p class="hero-sub">Индивидуальные занятия и группы для взрослых и детей. Научу плавать с нуля, поставлю технику и помогу вернуться в воду после перерыва.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary magnetic" href="https://t.me/anton_plavanie" target="_blank" rel="noopener">
+            Записаться на занятие
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#schedule">Смотреть расписание</a>
+        </div>
+        <p class="hero-facts">
+          <i aria-hidden="true"></i>КМС · 9 лет в бассейне
+          <i aria-hidden="true"></i>первое занятие — 30 минут, бесплатно
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wave" aria-hidden="true" style="--prev:var(--ink); --next:var(--paper)">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path class="top" d="M0 0H1440V46C1180 92 980 104 720 82 500 62 260 20 0 52Z"/>
+      <path fill="none" stroke="rgba(143,198,255,.38)" stroke-width="1.4" d="M0 52C260 20 500 62 720 82 980 104 1180 92 1440 46"/>
+    </svg>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>кроль <b>·</b> брасс <b>·</b> дыхание <b>·</b> техника <b>·</b> дети 6–12 <b>·</b> группа 55+ <b>·</b> индивидуально <b>·</b></span>
+      <span>кроль <b>·</b> брасс <b>·</b> дыхание <b>·</b> техника <b>·</b> дети 6–12 <b>·</b> группа 55+ <b>·</b> индивидуально <b>·</b></span>
+    </div>
+  </div>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <div class="kicker mono">01 — услуги</div>
+          <h2 class="disp">Кого учу<br>и сколько это стоит</h2>
+        </div>
+        <p class="reveal" style="--d:.1s">Четыре формата — от первого входа в воду до постановки техники. В группе не больше четырёх человек, занимаюсь сам, без помощников.</p>
+      </div>
+
+      <div class="rows">
+        <article class="row reveal">
+          <div class="row-num">01</div>
+          <h3 class="row-name">Взрослые с нуля</h3>
+          <p class="row-desc">Индивидуальные занятия 45 минут. Спокойно, без давления, в вашем темпе.</p>
+          <div class="row-price">4 500 <span class="cur">₽</span><small>45 минут</small></div>
+        </article>
+        <article class="row reveal" style="--d:.06s">
+          <div class="row-num">02</div>
+          <h3 class="row-name">Дети 6–12 лет</h3>
+          <p class="row-desc">Группы до четырёх человек. Учимся держаться на воде и плавать кролем.</p>
+          <div class="row-price">1 800 <span class="cur">₽</span><small>занятие</small></div>
+        </article>
+        <article class="row reveal" style="--d:.12s">
+          <div class="row-num">03</div>
+          <h3 class="row-name">Группа 55+</h3>
+          <p class="row-desc">40 минут на медленной дорожке, с паузами. Мягкий режим, без гонки.</p>
+          <div class="row-price">1 500 <span class="cur">₽</span><small>занятие</small></div>
+        </article>
+        <article class="row reveal" style="--d:.18s">
+          <div class="row-num">04</div>
+          <h3 class="row-name">Техника для уверенных</h3>
+          <p class="row-desc">Дыхание, гребок, поворот. Для тех, кто уже плавает, но выдыхается.</p>
+          <div class="row-price">4 500 <span class="cur">₽</span><small>45 минут</small></div>
+        </article>
+      </div>
+
+      <div class="sep-note reveal">
+        <span><b>Абонемент 8 занятий</b> — 32 000 ₽</span>
+        <span>Вход в бассейн 600 ₽ оплачивается отдельно на ресепшене</span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wave" aria-hidden="true" style="--prev:var(--paper); --next:var(--paper2)">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path class="top" d="M0 0H1440V52C1200 90 1000 108 740 88 520 70 280 22 0 46Z"/>
+      <path fill="none" stroke="rgba(143,198,255,.38)" stroke-width="1.4" d="M0 46C280 22 520 70 740 88 1000 108 1200 90 1440 52"/>
+    </svg>
+  </div>
+  <section class="sec" id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <div class="kicker mono">02 — расписание</div>
+          <h2 class="disp">Выберите день<br>и займите место</h2>
+        </div>
+        <p class="reveal" style="--d:.1s">Синие точки в календаре — дни со свободными окнами. Это рабочее демо: нажимайте, всё считается на месте, но бронь никуда не уходит.</p>
+      </div>
+
+      <div class="calwrap">
+        <div class="cal reveal" id="cal"></div>
+
+        <div class="daypanel reveal" style="--d:.06s">
+          <div class="daypanel-head">
+            <b id="dayLabel">—</b>
+            <span id="dayCount"></span>
+          </div>
+
+          <div class="sched-toolbar">
+            <button class="chip is-active" data-kind="all">Все</button>
+            <button class="chip" data-kind="adults">Взрослые</button>
+            <button class="chip" data-kind="kids">Дети</button>
+            <button class="chip" data-kind="seniors">55+</button>
+            <label class="switch"><input type="checkbox" id="freeOnly"><span>только со свободными</span></label>
+          </div>
+
+          <div class="slots" id="slots"></div>
+
+          <div class="day-sum">
+            <div class="sum-text">Выбрано: <b id="sumCount">0</b> · <b id="sumPrice">0 ₽</b></div>
+            <div class="sum-actions">
+              <button class="sum-clear" id="clear">Очистить</button>
+              <a class="btn btn-primary btn-sm is-idle" href="https://t.me/anton_plavanie" target="_blank" rel="noopener" id="send">Записаться в Telegram</a>
+            </div>
+          </div>
+          <p class="sched-note">Цена за занятие. Вход в бассейн оплачивается отдельно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wave" aria-hidden="true" style="--prev:var(--paper2); --next:var(--ink)">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path class="top" d="M0 0H1440V46C1180 92 980 104 720 82 500 62 260 20 0 52Z"/>
+      <path fill="none" stroke="rgba(143,198,255,.38)" stroke-width="1.4" d="M0 52C260 20 500 62 720 82 980 104 1180 92 1440 46"/>
+    </svg>
+  </div>
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-media reveal">
+          <img src="img/about-web.jpg" alt="Тренер на бортике бассейна" loading="lazy">
+          <div class="badge"><i aria-hidden="true"></i>свободные окна — на этой неделе</div>
+        </div>
+        <div class="about-text">
+          <div class="kicker mono reveal">03 — о тренере</div>
+          <h2 class="disp reveal" style="--d:.05s">Девять лет<br>у одной воды</h2>
+          <p class="reveal" style="--d:.1s">Меня зовут Антон Резников. Девять лет работаю тренером в бассейне, КМС по плаванию. Занимаюсь со взрослыми, которые никогда не умели плавать, с детьми от шести лет и с людьми старшего возраста.</p>
+          <p class="reveal" style="--d:.15s">Не кричу и не тащу в воду силой: объясняю, показываю и иду в вашем темпе. Веду записи по каждому ученику, чтобы было видно прогресс.</p>
+          <blockquote class="quote reveal" style="--d:.2s">«Не бывает людей без способности к воде. Бывают те, кому не объяснили.»<span>Антон Резников</span></blockquote>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><b><span data-count="9">0</span></b><span>лет опыта</span></div>
+        <div class="stat reveal" style="--d:.08s"><b><span data-count="400" data-suffix="+">0</span></b><span>учеников</span></div>
+        <div class="stat reveal" style="--d:.16s"><b><span data-count="4">0</span></b><span>человека в группе</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wave" aria-hidden="true" style="--prev:var(--ink); --next:var(--paper)">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path class="top" d="M0 0H1440V52C1200 90 1000 108 740 88 520 70 280 22 0 46Z"/>
+      <path fill="none" stroke="rgba(143,198,255,.38)" stroke-width="1.4" d="M0 46C280 22 520 70 740 88 1000 108 1200 90 1440 52"/>
+    </svg>
+  </div>
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <div class="kicker mono">04 — отзывы</div>
+          <h2 class="disp">Что говорят ученики</h2>
+        </div>
+        <p class="reveal" style="--d:.1s">Три истории: взрослая группа, детская и 55+. Имена настоящие, без должностей.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-mark" aria-hidden="true">«</div>
+          <p>Пришла в 38 лет, не умела вообще ничего. За три месяца проплываю 25 метров без остановки. Очень спокойные занятия, никто не торопит.</p>
+          <div class="card-who">
+            <div class="ava" aria-hidden="true">О</div>
+            <div><b>Ольга, 38 лет</b><span>взрослые с нуля</span></div>
+          </div>
+        </article>
+        <article class="card reveal" style="--d:.08s">
+          <div class="card-mark" aria-hidden="true">«</div>
+          <p>Сын в восемь лет боялся воды. Сейчас ходит в группу с удовольствием. Четыре человека в группе — это правда, ребёнку хватает внимания.</p>
+          <div class="card-who">
+            <div class="ava" aria-hidden="true">Д</div>
+            <div><b>Дмитрий, папа Миши</b><span>детская группа</span></div>
+          </div>
+        </article>
+        <article class="card reveal" style="--d:.16s">
+          <div class="card-mark" aria-hidden="true">«</div>
+          <p>Мне 57, занимаюсь второй год, два раза в неделю. Тренер терпеливый, бассейн хороший. Рекомендую всем, кто в возрасте.</p>
+          <div class="card-who">
+            <div class="ava" aria-hidden="true">В</div>
+            <div><b>Виктор, 57 лет</b><span>группа 55+</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wave" aria-hidden="true" style="--prev:var(--paper); --next:var(--ink2)">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path class="top" d="M0 0H1440V46C1180 92 980 104 720 82 500 62 260 20 0 52Z"/>
+      <path fill="none" stroke="rgba(143,198,255,.38)" stroke-width="1.4" d="M0 52C260 20 500 62 720 82 980 104 1180 92 1440 46"/>
+    </svg>
+  </div>
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="kicker mono reveal">05 — запись</div>
+          <h2 class="disp reveal" style="--d:.05s">Приходите<br>на <em>первую</em><br>тренировку</h2>
+          <p class="contact-lead reveal" style="--d:.1s">Позвоните или напишите в Telegram — расскажу про свободные окна и что взять с собой. Отвечаю в течение дня, первое занятие бесплатное.</p>
+          <div class="contact-actions reveal" style="--d:.15s">
+            <a class="btn btn-primary magnetic" href="https://t.me/anton_plavanie" target="_blank" rel="noopener">
+              Написать в Telegram
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="tel:+79990000000">+7 999 000-00-00</a>
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <div class="info-item reveal">
+            <span>Бассейн</span>
+            <p>«Олимпия», ул. Лужники, 24, вход со двора. Четвёртая дорожка — я в синей шапочке.</p>
+          </div>
+          <div class="info-item reveal" style="--d:.06s">
+            <span>Занятия</span>
+            <p>пн–пт 7:00–21:00, сб 9:00–14:00, вс — выходной</p>
+          </div>
+          <div class="info-item reveal" style="--d:.12s">
+            <span>Телефон</span>
+            <p><a href="tel:+79990000000">+7 999 000-00-00</a></p>
+          </div>
+          <div class="info-item reveal" style="--d:.18s">
+            <span>Telegram</span>
+            <p><a href="https://t.me/anton_plavanie" target="_blank" rel="noopener">@anton_plavanie</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">Антон Резников</a>
+    <div class="foot-links">
+      <a href="tel:+79990000000">+7 999 000-00-00</a>
+      <a href="https://t.me/anton_plavanie" target="_blank" rel="noopener">Telegram</a>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+    <div>© 2026 ИП Резников А. В. · ОГРНИП 000000000000000</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document.documentElement;
+  var staticMode=/[?&]static/.test(location.search);
+  if(staticMode) doc.classList.add('no-anim');
+  if(/[?&]flat/.test(location.search)) doc.classList.add('flat');
+  var shotY=location.search.match(/[?&]y=(\d+)/);
+  if(shotY){ setTimeout(function(){ window.scrollTo(0, parseInt(shotY[1],10)); }, 60); }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- scroll: progress, header, parallax ---------- */
+  var bar=document.querySelector('.progress i');
+  var hdr=document.getElementById('hdr');
+  var hero=document.querySelector('.hero');
+  var heroPhoto=document.querySelector('.hero-media img');
+  var figure=document.querySelector('.hero-figure');
+  var ghost=document.querySelector('.hero-ghost');
+  var mx=0, my=0, ticking=false;
+
+  function heroShift(){
+    if(reduce || /flat/.test(doc.className) || !hero) return;
+    var y=window.scrollY||0;
+    var h=hero.offsetHeight||900;
+    var down=Math.min(y,h*1.2);
+    if(heroPhoto) heroPhoto.style.transform='scale(1.09) translate('+(mx*7)+'px,'+(down*0.14 + my*5)+'px)';
+    if(ghost) ghost.style.transform='translate('+(mx*20)+'px,'+(-down*0.16 + my*9)+'px)';
+    if(figure && window.innerWidth>900) figure.style.transform='translate('+(mx*16)+'px,'+(-down*0.30 + my*12)+'px)';
+  }
+  function onScroll(){
+    var y=window.scrollY||0;
+    var h=doc.scrollHeight-window.innerHeight;
+    if(bar) bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+    if(hdr) hdr.classList.toggle('scrolled', y > (hero?hero.offsetHeight*.7:400));
+    heroShift();
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; onScroll(); } },{passive:true});
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !staticMode){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- counters ---------- */
+  var counters=document.querySelectorAll('[data-count]');
+  if(staticMode || reduce){ counters.forEach(function(el){ el.textContent=el.getAttribute('data-count')+(el.getAttribute('data-suffix')||''); }); }
+  else if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target, to=parseInt(el.getAttribute('data-count'),10)||0, suf=el.getAttribute('data-suffix')||'', start=null;
+        function step(t){ if(!start) start=t; var k=Math.min((t-start)/1300,1), v=Math.round(to*(1-Math.pow(1-k,3)));
+          el.textContent=v+suf; if(k<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step); io2.unobserve(el);
+      });
+    },{threshold:.6});
+    counters.forEach(function(el){ io2.observe(el); });
+  } else { counters.forEach(function(el){ el.textContent=el.getAttribute('data-count')+(el.getAttribute('data-suffix')||''); }); }
+
+  /* ---------- hero glow + magnetic ---------- */
+  var glow=document.querySelector('.glow');
+  if(glow && hero && !reduce && !staticMode){
+    var raf=null,nx=0,ny=0;
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      nx=(e.clientX-r.left)/r.width*100; ny=(e.clientY-r.top)/r.height*100;
+      mx=(nx/100-0.5)*2; my=(ny/100-0.5)*2;
+      if(!raf) raf=requestAnimationFrame(function(){ raf=null;
+        glow.style.setProperty('--x',nx+'%'); glow.style.setProperty('--y',ny+'%');
+        heroShift(); });
+    });
+    hero.addEventListener('pointerleave',function(){ mx=0; my=0; heroShift(); });
+  }
+  if(!reduce && !staticMode && window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnetic').forEach(function(btn){
+      btn.addEventListener('pointermove',function(e){
+        var r=btn.getBoundingClientRect();
+        var dx=(e.clientX-r.left-r.width/2)/r.width*5, dy=(e.clientY-r.top-r.height/2)/r.height*7;
+        btn.style.transform='translate('+dx+'px,'+dy+'px)';
+      });
+      btn.addEventListener('pointerleave',function(){ btn.style.transform=''; });
+    });
+  }
+
+  /* ---------- smooth anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id.length<2) return;
+      var t=document.querySelector(id);
+      if(!t) return;
+      e.preventDefault();
+      var top=t.getBoundingClientRect().top+window.scrollY-64;
+      window.scrollTo({top:top, behavior:reduce?'auto':'smooth'});
+    });
+  });
+
+  /* ---------- schedule: month calendar + day panel ---------- */
+  var MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var MONTHS_G=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var DOW=['пн','вт','ср','чт','пт','сб','вс'];
+  var TEMPLATE={};
+  TEMPLATE[1]=[
+    {id:'m1',time:'07:00',title:'Взрослые с нуля',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:2,price:4500},
+    {id:'m2',time:'19:00',title:'Индивидуальное занятие',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:1,price:4500}
+  ];
+  TEMPLATE[2]=[
+    {id:'t1',time:'08:00',title:'Группа 55+',kind:'seniors',dur:'40 мин',lane:'дорожка 2',seats:3,price:1500},
+    {id:'t2',time:'18:30',title:'Дети 6–12',kind:'kids',dur:'45 мин',lane:'дорожка 3',seats:1,price:1800}
+  ];
+  TEMPLATE[3]=[
+    {id:'w1',time:'07:00',title:'Взрослые с нуля',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:2,price:4500},
+    {id:'w2',time:'20:00',title:'Техника для уверенных',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:0,price:4500}
+  ];
+  TEMPLATE[4]=[
+    {id:'c1',time:'08:00',title:'Группа 55+',kind:'seniors',dur:'40 мин',lane:'дорожка 2',seats:4,price:1500},
+    {id:'c2',time:'19:00',title:'Дети 6–12',kind:'kids',dur:'45 мин',lane:'дорожка 3',seats:2,price:1800}
+  ];
+  TEMPLATE[5]=[
+    {id:'f1',time:'07:00',title:'Индивидуальное занятие',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:1,price:4500},
+    {id:'f2',time:'18:00',title:'Взрослые с нуля',kind:'adults',dur:'45 мин',lane:'дорожка 4',seats:3,price:4500}
+  ];
+  TEMPLATE[6]=[
+    {id:'s1',time:'09:00',title:'Дети 6–12',kind:'kids',dur:'45 мин',lane:'дорожка 3',seats:2,price:1800},
+    {id:'s2',time:'11:00',title:'Группа 55+',kind:'seniors',dur:'40 мин',lane:'дорожка 2',seats:2,price:1500}
+  ];
+  TEMPLATE[0]=[];
+
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function startOfDay(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+
+  var today=startOfDay(new Date());
+  var state={view:new Date(today.getFullYear(),today.getMonth(),1), selected:new Date(today), kind:'all', freeOnly:false, booked:{}};
+
+  var elCal=document.getElementById('cal');
+  var elSlots=document.getElementById('slots');
+  var elDayLabel=document.getElementById('dayLabel');
+  var elDayCount=document.getElementById('dayCount');
+  var elCount=document.getElementById('sumCount');
+  var elPrice=document.getElementById('sumPrice');
+  var elSend=document.getElementById('send');
+  var elClear=document.getElementById('clear');
+
+  function sessionsOn(d){
+    var t=TEMPLATE[d.getDay()]||[];
+    return t.map(function(s){ return Object.assign({}, s, {key: iso(d)+'|'+s.id}); });
+  }
+  function seatsLeft(s){
+    var used=state.booked[s.key]?1:0;
+    return Math.max(0, s.seats-used);
+  }
+  function fmt(n){ return n.toLocaleString('ru-RU')+' ₽'; }
+
+  function renderCalendar(){
+    var y=state.view.getFullYear(), m=state.view.getMonth();
+    var first=new Date(y,m,1);
+    var offset=(first.getDay()+6)%7;
+    var daysInMonth=new Date(y,m+1,0).getDate();
+
+    var html='<div class="cal-head">'+
+      '<div class="cal-month">'+MONTHS[m]+' '+y+'</div>'+
+      '<div class="cal-nav">'+
+        '<button type="button" aria-label="Предыдущий месяц" data-nav="-1">&#8592;</button>'+
+        '<button type="button" aria-label="Следующий месяц" data-nav="1">&#8594;</button>'+
+      '</div></div>'+
+      '<div class="cal-dow">'+DOW.map(function(d){return '<span>'+d+'</span>';}).join('')+'</div>'+
+      '<div class="cal-grid">';
+
+    for(var i=0;i<offset;i++) html+='<div class="cal-day is-out"></div>';
+    for(var day=1; day<=daysInMonth; day++){
+      var d=new Date(y,m,day);
+      var sessions=TEMPLATE[d.getDay()]||[];
+      var past=d<today;
+      var cls='cal-day';
+      if(past) cls+=' is-past';
+      if(iso(d)===iso(today)) cls+=' is-today';
+      if(iso(d)===iso(state.selected)) cls+=' is-selected';
+      if(!sessions.length) cls+=' is-empty';
+      var dots='';
+      if(sessions.length && !past){
+        for(var k=0;k<Math.min(sessions.length,3);k++) dots+='<i></i>';
+      }
+      html+='<button type="button" class="'+cls+'" data-day="'+day+'"><span>'+day+'</span><span class="dots">'+dots+'</span></button>';
+    }
+    html+='</div>';
+    elCal.innerHTML=html;
+
+    elCal.querySelectorAll('[data-day]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var day=parseInt(b.getAttribute('data-day'),10);
+        var d=new Date(y,m,day);
+        if(d<today) return;
+        state.selected=d;
+        renderCalendar(); renderDay();
+      });
+    });
+    elCal.querySelectorAll('[data-nav]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var dir=parseInt(b.getAttribute('data-nav'),10);
+        state.view=new Date(state.view.getFullYear(), state.view.getMonth()+dir, 1);
+        renderCalendar();
+      });
+    });
+  }
+
+  function renderDay(){
+    var d=state.selected;
+    var wd=DOW[(d.getDay()+6)%7]; wd=wd.charAt(0).toUpperCase()+wd.slice(1);
+    elDayLabel.textContent=wd+', '+d.getDate()+' '+MONTHS_G[d.getMonth()];
+
+    var all=sessionsOn(d);
+    var list=all.filter(function(s){
+      if(state.kind!=='all' && s.kind!==state.kind) return false;
+      if(state.freeOnly && seatsLeft(s)<=0) return false;
+      return true;
+    });
+
+    var freeSeats=all.reduce(function(n,s){ return n+seatsLeft(s); },0);
+    elDayCount.textContent = all.length
+      ? all.length+' занятия · свободно '+freeSeats+' мест'
+      : 'выходной';
+
+    elSlots.innerHTML='';
+    if(!list.length){
+      var e=document.createElement('div');
+      e.className='sched-empty';
+      e.textContent = !all.length
+        ? 'Воскресенье — выходной. Выберите будний день или субботу.'
+        : 'По этому фильтру окон нет. Сбросьте фильтр или выберите другой день.';
+      elSlots.appendChild(e);
+      renderSummary();
+      return;
+    }
+
+    list.forEach(function(s){
+      var left=seatsLeft(s), booked=!!state.booked[s.key], full=left<=0 && !booked;
+      var row=document.createElement('button');
+      row.type='button';
+      row.className='slot'+(booked?' is-booked':'')+(full?' is-full':'');
+      var seatsTxt = booked ? 'ваше место' : (left===0?'мест нет':(left===1?'1 место':left+' места'));
+      var lowCls = (!booked && left===1) ? ' low' : (left===0 ? ' none' : '');
+      row.innerHTML=
+        '<span class="slot-time">'+s.time+'</span>'+
+        '<span class="slot-main"><b>'+s.title+'</b><em class="'+lowCls.trim()+'"><i></i>'+s.dur+' · '+s.lane+' · '+seatsTxt+'</em></span>'+
+        '<span class="slot-side"><span class="slot-price">'+fmt(s.price)+'</span>'+
+          '<span class="slot-btn">'+(booked?'Отменить':(full?'—':'Записаться'))+'</span></span>';
+      if(!full || booked){
+        row.addEventListener('click',function(){
+          if(state.booked[s.key]) delete state.booked[s.key]; else state.booked[s.key]=true;
+          renderDay(); renderSummary();
+        });
+      }
+      elSlots.appendChild(row);
+    });
+    renderSummary();
+  }
+
+  function renderSummary(){
+    var keys=Object.keys(state.booked);
+    var total=0;
+    keys.forEach(function(key){
+      var parts=key.split('|'), dParts=parts[0].split('-');
+      var d=new Date(+dParts[0], +dParts[1]-1, +dParts[2]);
+      (TEMPLATE[d.getDay()]||[]).forEach(function(t){ if(t.id===parts[1]) total+=t.price; });
+    });
+    elCount.textContent=keys.length;
+    elPrice.textContent=total.toLocaleString('ru-RU')+' ₽';
+    elSend.classList.toggle('is-idle', !keys.length);
+    elSend.textContent = keys.length ? 'Отправить в Telegram' : 'Записаться в Telegram';
+  }
+
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-active'); });
+      c.classList.add('is-active');
+      state.kind=c.getAttribute('data-kind');
+      renderDay();
+    });
+  });
+  document.getElementById('freeOnly').addEventListener('change',function(e){
+    state.freeOnly=e.target.checked; renderDay();
+  });
+  elClear.addEventListener('click',function(){ state.booked={}; renderDay(); renderSummary(); });
+
+  renderCalendar();
+  renderDay();
+})();
+</script>
+</body>
+</html>
